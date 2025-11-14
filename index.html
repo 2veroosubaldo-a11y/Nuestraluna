@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Para mi amor 💖 Galaxia de Amor — De Veroos</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="favicon.png"/>
+</head>
+<body>
+
+<div id="welcomeScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:black;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;color:white;font-family:sans-serif;">
+  <h2 style="font-size:28px;margin-bottom:20px;">Hola mi amor... ✨</h2>
+  <p style="font-size:20px;margin-bottom:30px;">Esto es para ti 💖</p>
+  <button id="enterBtn" style="padding:12px 22px;font-size:18px;border:none;border-radius:10px;background:#ff7de9;color:black;cursor:pointer;">Entrar a la galaxia</button>
+</div>
+
+<script>
+document.getElementById("enterBtn").onclick = () => {
+    document.getElementById("welcomeScreen").style.opacity="0";
+    setTimeout(()=>{ document.getElementById("welcomeScreen").style.display="none"; }, 600);
+};
+</script>
+
+  <div id="stage">
+    <img id="bg" src="bg.png" alt="fondo" />
+    <canvas id="stars"></canvas>
+    <img id="moon" src="moon.png" alt="luna" />
+    <div id="orbit-container" aria-hidden="false"></div>
+    <div id="photos">
+      <img src="img1.jpg" alt="foto1" />
+      <img src="img2.jpg" alt="foto2" />
+    </div>
+    <div id="signature">Te amo, Veroos.💕</div>
+  </div>
+  <script src="script.js"></script>
+
+<!-- AUDIO TRICK -->
+<audio id="unlockAudio" src="silent.wav"></audio>
+<audio id="mainMusic" src="music.mp3" loop></audio>
+
+<script>
+const unlock = document.getElementById("unlockAudio");
+const music = document.getElementById("mainMusic");
+music.volume = 0.35;
+
+// try to play the silent audio immediately
+unlock.play().then(()=>{
+    // once silent audio plays, autoplay is unlocked
+    music.play().catch(()=>{});
+}).catch(()=>{});
+
+// fallback: first user click
+window.addEventListener("click", ()=>{
+    unlock.play().catch(()=>{});
+    music.play().catch(()=>{});
+}, {once:true});
+</script>
+
+</body>
+</html>
